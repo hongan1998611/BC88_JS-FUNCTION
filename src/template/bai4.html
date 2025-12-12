@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bài 4</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  </head>
+  <body>
+    <div class="w-full mx-auto">
+      <form class="bg-slate-100 p-5 rounded shadow-md">
+        <h1 class="text-2xl font-bold mb-4">🕸️ Tính tiền cáp</h1>
+        <div class="bg-white border-l-4 border-blue-600 p-5 mb-3">
+          <p class="font-bold">💡Công thức</p>
+          <p>
+            - Nhà dân: Tổng tiền = Phí xử lý hóa đơn + Phí dịch vụ cơ bản + (Số
+            kênh cao cấp * Thuê kênh cao cấp)
+          </p>
+          <p>
+            - Doanh nghiệp: Tổng tiền = Phí xử lý hóa đơn + Phí dịch vụ cơ bản +
+            (Số kênh cao cấp * Thuê kênh cao cấp) + (Số kết nối - 10) * 5
+          </p>
+        </div>
+
+        <!--cần 3 input với thông ting: 
+        chọn loại khách hàng (nhà dân, doanh nghiệp),
+        mã khách hàng, số kết nối (chỉ hiện khi chọn doanh nghiệp), 
+        số kênh cao cấp
+       -->
+        <div>
+          <div class="flex gap-4 justify-between">
+            <div class="mb-4 w-[30%]">
+              <label
+                for="loaiKhachHang"
+                class="block text-sm font-medium text-gray-700"
+                >Loại Khách hàng:</label
+              >
+              <select
+                id="loaiKhachHang"
+                class="mt-1 block w-full p-2 border border-gray-300 rounded"
+              >
+                <option value="0">Chọn loại khách hàng</option>
+                <option value="nhaDan">Nhà dân</option>
+                <option value="doanhNghiep">Doanh nghiệp</option>
+              </select>
+            </div>
+
+            <div class="mb-4 w-[30%]">
+              <label for="maKhachHang">Mã khách hàng:</label>
+              <input
+                type="text"
+                id="maKhachHang"
+                class="mt-1 block w-full p-2 border border-gray-300 rounded"
+                placeholder="Nhập mã khách hàng"
+              />
+            </div>
+
+            <div class="w-[30%]">
+              <label for="soKenhCaoCap">Số kênh cao cấp</label>
+              <div>
+                <input
+                  type="number"
+                  id="soKenhCaoCap"
+                  class="mt-1 block w-full p-2 border border-gray-300 rounded"
+                  placeholder="Nhập số kênh cao cấp"
+                  required
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hidden" id="soKetNoiContainer">
+          <div class="mb-4 w-[30%]">
+            <label for="soKetNoi">Số kết nối:</label>
+            <input
+              type="number"
+              id="soKetNoi"
+              class="mt-1 block w-full p-2 border border-gray-300 rounded"
+              placeholder="Nhập số kết nối"
+              required
+            />
+          </div>
+        </div>
+
+        <button
+          type="button"
+          id="btnTinhTienCap"
+          class="bg-blue-500 text-white px-4 py-2 rounded cursor-pointer"
+        >
+          Tính Tiền Cáp
+        </button>
+
+        <div
+          class="bg-green-100 border-l-4 border-green-500 text-green-700 p-4 mt-3"
+          role="alert"
+        >
+          <p class="font-bold">👉 Kết quả</p>
+          <p id="resultTinhTienCap"></p>
+        </div>
+      </form>
+    </div>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/bai4.js"></script>
+  </body>
+</html>

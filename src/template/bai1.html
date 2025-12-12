@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bài 1</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  </head>
+  <body>
+    <div class="w-full mx-auto">
+      <form class="bg-slate-100 p-5 rounded shadow-md">
+        <h1 class="text-2xl font-bold mb-4">🏫 Quản lý tuyển sinh</h1>
+        <div class="bg-white border-l-4 border-blue-600 p-5 mb-3">
+          <p class="font-bold">💡Yêu cầu</p>
+          <p>1. Điểm tổng kết >= điểm chuẩn (Và không có môn nào điểm không)</p>
+          <p>- Điểm tổng kết là tổng điểm 3 môn thi và điểm ưu tiên</p>
+          <p>
+            - Điểm ưu tiên bao gồm điểm ưu tiên theo khu vực và điểm ưu tiên
+            theo đối tượng
+          </p>
+          <p>2. Lưu ý</p>
+          <p>- Nhập x nếu không thuộc khu vực ưu tiên</p>
+          <p>- Nhập 0 nếu không thuộc đối tượng ưu tiên</p>
+        </div>
+
+        <!-- cần 6 input với 2 hàng, 3 cột
+           điểm chuẩn,chọn khu vực [A, B, C], chọn đối tượng [1, 2, 3] 
+           điểm môn 1, điểm môn 2, điểm môn 3
+        -->
+        <div class="grid grid-cols-3 gap-4 mb-4">
+          <div>
+            <label
+              for="diemChuan"
+              class="block text-sm font-medium text-gray-700"
+              >Điểm chuẩn:</label
+            >
+            <input
+              type="number"
+              id="diemChuan"
+              class="mt-1 block w-full p-2 border border-gray-300 rounded"
+              required
+            />
+          </div>
+
+          <div>
+            <label
+              for="khuVucUuTien"
+              class="block text-sm font-medium text-gray-700"
+              >Khu vực ưu tiên:</label
+            >
+            <select
+              id="khuVucUuTien"
+              class="mt-1 block w-full p-2 border border-gray-300 rounded"
+            >
+              <option value="0">X</option>
+              <option value="2">A</option>
+              <option value="1">B</option>
+              <option value="0.5">C</option>
+            </select>
+          </div>
+
+          <div>
+            <label
+              for="doiTuongUuTien"
+              class="block text-sm font-medium text-gray-700"
+              >Đối tượng ưu tiên:</label
+            >
+            <select
+              id="doiTuongUuTien"
+              class="mt-1 block w-full p-2 border border-gray-300 rounded"
+            >
+              <option value="0">0</option>
+              <option value="2.5">1</option>
+              <option value="1.5">2</option>
+              <option value="1">3</option>
+            </select>
+          </div>
+
+          <div>
+            <label
+              for="diemMon1"
+              class="block text-sm font-medium text-gray-700"
+              >Điểm môn 1:</label
+            >
+            <input
+              type="number"
+              id="diemMon1"
+              class="mt-1 block w-full p-2 border border-gray-300 rounded"
+              required
+            />
+          </div>
+
+          <div>
+            <label
+              for="diemMon2"
+              class="block text-sm font-medium text-gray-700"
+              >Điểm môn 2:</label
+            >
+            <input
+              type="number"
+              id="diemMon2"
+              class="mt-1 block w-full p-2 border border-gray-300 rounded"
+              required
+            />
+          </div>
+
+          <div>
+            <label
+              for="diemMon3"
+              class="block text-sm font-medium text-gray-700"
+              >Điểm môn 3:</label
+            >
+            <input
+              type="number"
+              id="diemMon3"
+              class="mt-1 block w-full p-2 border border-gray-300 rounded"
+              required
+            />
+          </div>
+        </div>
+
+        <button
+          type="button"
+          id="btnQuanLyTuyenSinh"
+          class="bg-blue-500 text-white px-4 py-2 rounded cursor-pointer"
+        >
+          Kết quả
+        </button>
+
+        <div
+          class="bg-green-100 border-l-4 border-green-500 text-green-700 p-4 mt-4"
+          role="alert"
+        >
+          <p class="font-bold">👉 Kết quả</p>
+          <p id="resultQuanLyTuyenSinh"></p>
+        </div>
+      </form>
+    </div>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/bai1.js"></script>
+  </body>
+</html>

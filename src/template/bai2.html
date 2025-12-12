@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bài 2</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  </head>
+  <body>
+    <div class="w-full mx-auto">
+      <form class="bg-slate-100 p-5 rounded shadow-md">
+        <h1 class="text-2xl font-bold mb-4">🔋 Tính tiền điện</h1>
+        <div class="bg-white border-l-4 border-blue-600 p-5 mb-3">
+          <p class="font-bold">💡Công thức</p>
+          <p>Tiền điện = Số kw * Đơn giá</p>
+          <p><i>(Đơn giá được tính theo quy tắc:)</i></p>
+          <ul class="list-disc list-inside">
+            <li>50kw đầu : 500d/kw</li>
+            <li>50kw kế : 650d/kw</li>
+            <li>Kế 100kw: 850đ/kw</li>
+            <li>150kw kế: 1100d/kw</li>
+            <li>Còn lại : 1300d/kw</li>
+          </ul>
+        </div>
+
+        <div class="mb-4">
+          <label for="ten" class="block text-sm font-medium text-gray-700"
+            >Họ và Tên:</label
+          >
+          <input
+            type="text"
+            id="tenKhachHang"
+            class="mt-1 block w-full p-2 border border-gray-300 rounded"
+            placeholder="Nhập tên"
+            required
+          />
+        </div>
+
+        <div class="mb-4">
+          <label for="soKw" class="block text-sm font-medium text-gray-700"
+            >Số Kw tiêu thụ:</label
+          >
+          <input
+            type="number"
+            id="soKw"
+            class="mt-1 block w-full p-2 border border-gray-300 rounded"
+            placeholder="Nhập số Kw tiêu thụ"
+            required
+          />
+
+        <button
+        type="button"
+        id="btnQuanLyTieuThuDien"
+          class="bg-blue-500 text-white px-4 py-2 rounded cursor-pointer mt-2"
+        >
+          Tính Tiền Điện
+        </button>
+
+        <div
+          class="bg-green-100 border-l-4 border-green-500 text-green-700 p-4 mt-4"
+          role="alert"
+        >
+          <p class="font-bold">👉 Kết quả</p>
+          <p id="resultQuanLyTieuThuDien"></p>
+        </div>
+      </form>
+    </div>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/bai2.js"></script>
+  </body>
+</html>

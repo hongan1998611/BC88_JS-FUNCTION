@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bài 3</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  </head>
+  <body>
+    <div class="w-full mx-auto">
+      <form class="bg-slate-100 p-5 rounded shadow-md">
+        <h1 class="text-2xl font-bold mb-4">💰 Tính thuế thu nhập cá nhân</h1>
+        <div class="bg-white border-l-4 border-blue-600 p-5 mb-3">
+          <p class="font-bold">💡Công thức</p>
+          <p>
+            Thu nhập chịu thuế = Tổng thu nhập năm - 4tr - Số người phụ thuộc *
+            1.6tr
+          </p>
+          <p>% Thu nhập chịu thuế</p>
+          <p>Đến 60 - 5%</p>
+          <p>Trên 60 đến 120 - 10%</p>
+          <p>Trên 120 đến 210 - 15%</p>
+          <p>Trên 210 đến 384 - 20%</p>
+          <p>Trên 384 đến 624 - 25%</p>
+          <p>Trên 624 đến 960 - 30%</p>
+          <p>Trên 960 - 35%</p>
+        </div>
+
+        <div class="flex gap-4 mb-4">
+          <div class="flex-1">
+            <label for="hoTen" class="block text-sm font-medium text-gray-700"
+              >Họ và tên:</label
+            >
+            <input
+              type="text"
+              id="hoTen"
+              class="mt-1 block w-full p-2 border border-gray-300 rounded"
+              placeholder="Nhập họ và tên"
+              required
+            />
+          </div>
+          <div class="flex-1">
+            <label
+              for="tongThuNhapNam"
+              class="block text-sm font-medium text-gray-700"
+              >Tổng thu nhập năm:</label
+            >
+            <input
+              type="number"
+              id="tongThuNhapNam"
+              class="mt-1 block w-full p-2 border border-gray-300 rounded"
+              placeholder="Nhập tổng thu nhập năm (triệu đồng)"
+              required
+            />
+          </div>
+          <div class="flex-1">
+            <label
+              for="soNguoiPhuThuoc"
+              class="block text-sm font-medium text-gray-700"
+              >Số người phụ thuộc:</label
+            >
+            <input
+              type="number"
+              id="soNguoiPhuThuoc"
+              class="mt-1 block w-full p-2 border border-gray-300 rounded"
+              placeholder="Nhập số người phụ thuộc"
+              required
+            />
+          </div>
+        </div>
+
+        <button
+          type="button"
+          id="btnTinhThueTncn"
+          class="bg-blue-500 text-white px-4 py-2 rounded cursor-pointer"
+        >
+          Tính Thuế TNCN
+        </button>
+
+        <div
+          class="bg-green-100 border-l-4 border-green-500 text-green-700 p-4 mt-3"
+          role="alert"
+        >
+          <p class="font-bold">👉 Kết quả</p>
+          <p id="resultTinhThueTNCN"></p>
+        </div>
+      </form>
+    </div>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/bai3.js"></script>
+  </body>
+</html>
